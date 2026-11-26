@@ -10,7 +10,7 @@ This portfolio shows the hands-on work behind my CV: securing AWS environments, 
 
 | # | Project | What it shows | Tools |
 |---|---------|---------------|-------|
-| 1 | [AWS cloud security & monitoring](01-aws-cloud-security-monitoring/) | Least-privilege IAM, S3 and VPC hardening, penetration tests, real-time alerting | IAM, S3, VPC, CloudTrail, CloudWatch, EventBridge, SNS |
+| 1 | [AWS cloud security & monitoring](01-aws-cloud-security-monitoring/) | Least-privilege IAM, S3 and VPC hardening, security control tests, and alerting | IAM, S3, VPC, CloudTrail, CloudWatch, EventBridge, SNS |
 | 2 | [Cloud ISMS aligned to ISO 27001](02-cloud-isms-iso27001/) | Incident-driven business case, control mapping, 4-phase roadmap | Security Hub, GuardDuty, Macie, IAM, Systems Manager, S3 |
 | 3 | [Cloud cryptography for a global VPN](03-cloud-cryptography-vpn/) | PKI design, encryption at rest and in transit, authentication | AWS KMS, SSE-KMS, EBS encryption, CloudFront, WAF, Cognito |
 | 4 | [Windows domain hardening](04-windows-domain-hardening/) | Group Policy security baseline, tested against a test plan | Windows Server 2019, Windows 10, Group Policy, EFS |
@@ -24,7 +24,7 @@ This portfolio shows the hands-on work behind my CV: securing AWS environments, 
 - **Cloud security:** AWS IAM, S3, VPC, CloudTrail, CloudWatch, EventBridge, SNS, GuardDuty, KMS, WAF
 - **Governance & risk:** ISO 27001 / 27017, NIST, UK GDPR, risk assessment, incident response planning
 - **Systems & networks:** Windows Server, Group Policy, firewalls, VLANs, OSPF, DHCP
-- **Data & programming:** Power BI, SQL, Python, Arduino (C/C++)
+- **Data & programming:** Power BI, Power Query, Python (basic), Arduino (C/C++)
 
 ## About these projects
 

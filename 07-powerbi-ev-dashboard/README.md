@@ -19,7 +19,13 @@ SmartDrive Technologies (fictional), an electric vehicle maker, needed to decide
 
 ## Result
 
-Based on the dashboard, I recommended the **Netherlands** as the best first market, followed by Germany, the United States and the United Kingdom. I weighed affordability, grid strength, fuel prices and environmental pressure.
+Based on the indicators shown, I shortlisted the **Netherlands** for further market research, followed by Germany, the United States and the United Kingdom. I considered affordability, electricity consumption, fuel prices and environmental indicators.
+
+## Interpretation and limitations
+
+This is an exploratory country-screening exercise, not a forecast of EV demand or a definitive investment recommendation. The indicators are broad country-level proxies; the analysis does not include EV sales/adoption, charging-network coverage, incentives, or market-share data. The dashboard's charts should show the unit and data year for each measure so comparisons can be interpreted correctly.
+
+The public project includes before-and-after screenshots and the analysis write-up. The Power BI `.pbix` file and input dataset are not included, so the model and data preparation cannot currently be reproduced from this repository.
 
 ## Skills shown
 

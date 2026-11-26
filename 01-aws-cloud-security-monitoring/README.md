@@ -12,7 +12,7 @@ Inspire Tech Solutions (fictional), a Manchester retail technology company, stor
 
    ![IAM and S3 access design](images/iam-design.png)
 
-2. **Benchmarked and penetration-tested S3 storage.**
+2. **Validated S3 storage controls in the sandbox.**
 
    | Threat simulated | Control validated |
    |---|---|

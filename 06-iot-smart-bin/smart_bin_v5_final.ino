@@ -1,76 +1,97 @@
 // IoT Smart Waste Bin - Iteration 5 (final)
 // Arduino Uno + HC-SR04 ultrasonic sensor + SG90 servo
 //
-// Changes from the baseline, each driven by user feedback:
-//   Iteration 2: trigger distance 50 cm -> 40 cm (fewer false triggers)
-//   Iteration 3: lid-open time 3000 ms -> 5000 ms (more time to use the bin)
-//   Iteration 4: average of 10 readings instead of 3 (more stable sensor)
-//   Iteration 5: Serial logging for test records, shorter servo delay and
-//                slower polling to reduce battery drain
+// Changes from the baseline, driven by user feedback:
+//   Iteration 2: trigger distance 50 cm -> 40 cm
+//   Iteration 3: lid-open time 3000 ms -> 5000 ms
+//   Iteration 4: average up to 10 valid readings instead of 3
+//   Iteration 5: serial logging, slower polling, bounded echo waits,
+//                and rejection of invalid sensor readings
 
-#include <Servo.h>   // servo library
+#include <Servo.h>
 
-Servo servo;
-int trigPin = 5;
-int echoPin = 6;
-int servoPin = 7;
-int led = 10;
-long duration, dist, average;
-long aver[10];       // ITERATION 4: room for 10 readings
+const int trigPin = 5;
+const int echoPin = 6;
+const int servoPin = 7;
 
-void setup() {
-  Serial.begin(9600);
-  servo.attach(servoPin);
-  pinMode(trigPin, OUTPUT);
-  pinMode(echoPin, INPUT);
-  servo.write(0);     // close cap on power on
-  delay(100);
-  servo.detach();
-}
+const int closedAngle = 0;
+const int openAngle = 150;
+const int triggerDistanceCm = 40;
+const int readingsPerSample = 10;
+const unsigned long echoTimeoutUs = 30000UL;
 
-void measure() {
-  digitalWrite(10, HIGH);
+Servo lidServo;
+
+bool measureDistanceCm(int &distanceCm) {
   digitalWrite(trigPin, LOW);
-  delayMicroseconds(5);
+  delayMicroseconds(2);
   digitalWrite(trigPin, HIGH);
-  delayMicroseconds(15);
+  delayMicroseconds(10);
   digitalWrite(trigPin, LOW);
-  pinMode(echoPin, INPUT);
-  duration = pulseIn(echoPin, HIGH);
-  dist = (duration / 2) / 29.1;   // obtain distance in cm
+
+  const unsigned long durationUs = pulseIn(echoPin, HIGH, echoTimeoutUs);
+  if (durationUs == 0) {
+    return false; // No echo before the timeout.
+  }
+
+  distanceCm = (int)(durationUs * 0.0343 / 2.0);
+  return distanceCm >= 2 && distanceCm <= 400;
 }
 
-void loop() {
-  // ITERATION 4: take 10 readings
-  for (int i = 0; i < 10; i++) {
-    measure();
-    aver[i] = dist;
+bool getAverageDistanceCm(int &averageDistanceCm) {
+  long totalDistanceCm = 0;
+  int validReadings = 0;
+
+  for (int i = 0; i < readingsPerSample; i++) {
+    int distanceCm = 0;
+    if (measureDistanceCm(distanceCm)) {
+      totalDistanceCm += distanceCm;
+      validReadings++;
+    }
     delay(10);
   }
 
-  dist = (aver[0] + aver[1] + aver[2] + aver[3] + aver[4] +
-          aver[5] + aver[6] + aver[7] + aver[8] + aver[9]) / 10;
-
-  // ITERATION 5: logging
-  Serial.print("Distance: ");
-  Serial.print(dist);
-  Serial.print(" cm | Trigger: ");
-  Serial.println(dist < 40 ? "YES" : "NO");
-
-  // ITERATION 2: changed detection distance
-  if (dist < 40) {    // changed from 50 cm
-    servo.attach(servoPin);
-
-    // ITERATION 3: increased lid-open time
-    servo.write(0);
-    delay(5000);      // changed from 3000 ms
-
-    servo.write(150);
-    delay(300);       // reduced for battery saving (iteration 5)
-
-    servo.detach();
+  if (validReadings == 0) {
+    return false;
   }
 
-  // ITERATION 5: reduced polling
+  averageDistanceCm = totalDistanceCm / validReadings;
+  return true;
+}
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+  digitalWrite(trigPin, LOW);
+
+  lidServo.attach(servoPin);
+  lidServo.write(closedAngle);
+  delay(300);
+  lidServo.detach();
+}
+
+void loop() {
+  int distanceCm = 0;
+  if (!getAverageDistanceCm(distanceCm)) {
+    Serial.println("Distance: no valid echo; lid unchanged");
+    delay(200);
+    return;
+  }
+
+  Serial.print("Distance: ");
+  Serial.print(distanceCm);
+  Serial.print(" cm | Trigger: ");
+  Serial.println(distanceCm < triggerDistanceCm ? "YES" : "NO");
+
+  if (distanceCm < triggerDistanceCm) {
+    lidServo.attach(servoPin);
+    lidServo.write(openAngle);
+    delay(5000);
+    lidServo.write(closedAngle);
+    delay(300);
+    lidServo.detach();
+  }
+
   delay(80);
 }

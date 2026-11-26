@@ -13,8 +13,7 @@ A motion-proximity alarm that grades how close an intruder is and responds at ea
 | Distance | Risk level | Response |
 |---|---|---|
 | ≤ 25 cm | EXTREME RISK | 4 LEDs, fast high-pitched buzzer |
-| 26–250 cm | Intermediate levels | LEDs and buzzer tone scale with the risk |
-| ≤ 250 cm | LOW RISK | 1 LED, slow low tone |
+| 26–250 cm | WARNING / INTERMEDIATE | LEDs and buzzer tone scale with the risk |
 | > 250 cm | SAFE | Green safe LED, silent |
 
 The LCD shows the risk level, the distance and which LEDs are on.
@@ -32,6 +31,8 @@ The LCD shows the risk level, the distance and which LEDs are on.
 3. **Iteration 3:** averaged 5 readings and ignored bad ones for accuracy. Also added a dedicated display function to stop flicker, distinct tones per level and a safe-mode LED.
 
 ## Code excerpt
+
+The public project currently documents the prototype and selected logic but does not include the complete Arduino source. The bands below reflect the ranges recorded for the demonstration; they should be checked against the original source before treating them as a production specification.
 
 Averaging and filtering readings from the ultrasonic sensor:
 

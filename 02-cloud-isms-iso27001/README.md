@@ -13,7 +13,7 @@ Cipher-Vaults Dynamics (fictional), a UK e-commerce company, moved customer pers
 
 ## What I did
 
-1. **Wrote the business case** for AWS Security Hub with GuardDuty, CloudTrail, IAM Identity Center and Macie as a cloud-native ISMS. It included a SWOT analysis and a business impact analysis: downtime of £8,000–£15,000 per hour against a year-one investment of about £80K–£120K.
+1. **Wrote the business case** for using AWS Security Hub with GuardDuty, CloudTrail, IAM Identity Center and Macie as cloud security controls supporting an ISO 27001-aligned ISMS. It included a SWOT analysis and a business impact analysis: downtime of £8,000–£15,000 per hour against a year-one investment of about £80K–£120K.
 2. **Compared four options:** AWS Security Hub (recommended), Microsoft's ISMS, SureCloud and Alliantist ISMS.online.
 3. **Planned a four-phase rollout:**
 
